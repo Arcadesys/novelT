@@ -76,6 +76,9 @@ export default function App() {
   const [chatOpen, setChatOpen] = useState(() => {
     try { return localStorage.getItem("wp::chatOpen::v1") !== "0"; } catch (e) { return true; }
   });
+  const [typewriter, setTypewriter] = useState(() => {
+    try { return localStorage.getItem("wp::typewriter::v1") === "1"; } catch (e) { return false; }
+  });
   const [statusMsg, setStatusMsg] = useState("");
   const [syncState, setSyncState] = useState("idle");
   const [syncError, setSyncError] = useState(null);
@@ -186,6 +189,9 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem("wp::chatOpen::v1", chatOpen ? "1" : "0"); } catch (e) {}
   }, [chatOpen]);
+  useEffect(() => {
+    try { localStorage.setItem("wp::typewriter::v1", typewriter ? "1" : "0"); } catch (e) {}
+  }, [typewriter]);
   useEffect(() => {
     const root = document.documentElement;
     root.style.setProperty("--editor-max-width", `${tweaks.textWidth}px`);
@@ -542,6 +548,16 @@ export default function App() {
           >
             {theme === "dark" ? "☀" : "☾"}
           </button>
+          <button
+            className="wp-btn wp-btn--icon"
+            onClick={() => setTypewriter(t => !t)}
+            title={typewriter ? "Typewriter sounds: on" : "Typewriter sounds: off"}
+            aria-label="Toggle typewriter sounds"
+            aria-pressed={typewriter}
+            style={typewriter ? { background: "var(--inverse-bg)", color: "var(--inverse-text)", borderColor: "var(--inverse-bg)" } : undefined}
+          >
+            ⌨
+          </button>
           <button className="wp-btn" onClick={pickImageFromDisk} title="Add image from disk">
             + Image
           </button>
@@ -598,6 +614,7 @@ export default function App() {
                 theme={theme}
                 fontSize={tweaks.fontSize}
                 lineHeight={tweaks.lineHeight}
+                typewriter={typewriter}
                 onChange={handleEditorChange}
                 onImagePasted={handleImagePasted}
                 key={activeSheet.id}
