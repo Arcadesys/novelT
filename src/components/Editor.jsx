@@ -6,19 +6,22 @@
 
 import React, { useEffect, useRef, useState, useImperativeHandle, forwardRef } from 'react';
 import * as monaco from 'monaco-editor';
+import { ensureAudio, playClick, playBell } from '../lib/typewriter.js';
 
 const Editor = forwardRef(function Editor(props, ref) {
-  const { value, onChange, onCursorOffsetChange, onImagePasted, theme, fontSize, lineHeight } = props;
+  const { value, onChange, onCursorOffsetChange, onImagePasted, theme, fontSize, lineHeight, typewriter } = props;
   const hostRef = useRef(null);
   const editorRef = useRef(null);
   const onChangeRef = useRef(onChange);
   const onImageRef = useRef(onImagePasted);
   const onCursorRef = useRef(onCursorOffsetChange);
+  const typewriterRef = useRef(!!typewriter);
   const [ready, setReady] = useState(false);
 
   useEffect(() => { onChangeRef.current = onChange; }, [onChange]);
   useEffect(() => { onImageRef.current = onImagePasted; }, [onImagePasted]);
   useEffect(() => { onCursorRef.current = onCursorOffsetChange; }, [onCursorOffsetChange]);
+  useEffect(() => { typewriterRef.current = !!typewriter; }, [typewriter]);
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
@@ -56,6 +59,22 @@ const Editor = forwardRef(function Editor(props, ref) {
 
     disposers.push(model.onDidChangeContent(() => {
       if (onChangeRef.current) onChangeRef.current(model.getValue());
+    }));
+    // Typewriter SFX — fire from onKeyDown (before the content change) so
+    // perceived latency is one keystroke, not one frame after the glyph
+    // appears. Skip modifier shortcuts and non-text keys.
+    disposers.push(editor.onKeyDown((e) => {
+      if (!typewriterRef.current) return;
+      const be = e.browserEvent;
+      if (!be) return;
+      if (be.metaKey || be.ctrlKey || be.altKey) return;
+      const key = be.key;
+      if (!key) return;
+      ensureAudio();
+      if (key === "Enter") { playBell(); playClick(); return; }
+      if (key === "Backspace" || key === "Delete" || key === "Tab" || key.length === 1) {
+        playClick();
+      }
     }));
     disposers.push(editor.onDidChangeCursorPosition(() => {
       if (!onCursorRef.current) return;
