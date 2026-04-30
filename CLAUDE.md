@@ -14,13 +14,15 @@ All changes go through feature branches and pull requests. Never commit directly
 ## Stack
 
 - Vite + React (JSX)
-- Monaco editor for the writing surface
+- Monaco editor for the writing surface (Markdown mode, custom image paste/drop handling)
 - CSS custom properties for theming (light/dark via `[data-theme]`)
 - No TypeScript — plain `.jsx` / `.js`
 
 ## Design principles
 
 - This is a **writing instrument**, not a code editor. Avoid surfacing code-editor affordances (line numbers, bracket matching, intellisense, etc.) in the UI or AI panel.
+- **AI Edits**: Use the `ProposalStore` (see `src/components/changes/proposalStore.js`) to suggest changes rather than applying them directly to the document text.
+- Maintain the tactile "typewriter" feel, including SFX (see `src/lib/typewriter.js`).
 - Keep the editor surface clean and distraction-free.
 - Theme tokens live in `src/styles.css` under `:root` and `[data-theme="dark"]`.
 
