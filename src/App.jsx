@@ -531,6 +531,18 @@ export default function App() {
         <div className="wp-topbar-right">
           {statusMsg && <span className="wp-status">{statusMsg}</span>}
 
+          <div className="wp-wordcount" title="Word count">
+            <span className="wp-wordcount-total">
+              {totalManuscriptWords.toLocaleString()}
+              <span className="wp-wordcount-label"> words</span>
+            </span>
+            {activeSheet && (
+              <span className="wp-wordcount-sheet" title="Words in this sheet">
+                {activeWordCount.toLocaleString()} this sheet
+              </span>
+            )}
+          </div>
+
           <SourceBadge
             badge={sourceBadge}
             source={source}
@@ -558,6 +570,19 @@ export default function App() {
           >
             ⌨
           </button>
+          <div className="wp-font-size-ctrl" title="Editor font size">
+            <button
+              className="wp-font-size-btn"
+              onClick={() => setTweak("fontSize", Math.max(10, tweaks.fontSize - 1))}
+              aria-label="Decrease font size"
+            >A−</button>
+            <span className="wp-font-size-val">{tweaks.fontSize}</span>
+            <button
+              className="wp-font-size-btn"
+              onClick={() => setTweak("fontSize", Math.min(32, tweaks.fontSize + 1))}
+              aria-label="Increase font size"
+            >A+</button>
+          </div>
           <button className="wp-btn" onClick={pickImageFromDisk} title="Add image from disk">
             + Image
           </button>
@@ -759,13 +784,6 @@ function SourceBadge(props) {
                 <div className="wp-source-menu-item-sub">Open a folder on disk. Edits sync as .md files.</div>
               </span>
             </button>
-            <div className="wp-source-menu-item is-disabled" title="Coming soon">
-              <span className="wp-source-menu-glyph" aria-hidden>⌥</span>
-              <span>
-                <div className="wp-source-menu-item-title">GitHub repository…</div>
-                <div className="wp-source-menu-item-sub">Coming soon — same on-disk layout commits as a repo.</div>
-              </span>
-            </div>
           </div>
           {source.kind === "localFolder" && (
             <div className="wp-source-menu-section">
