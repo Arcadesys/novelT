@@ -53,6 +53,11 @@ const Editor = forwardRef(function Editor(props, ref) {
       smoothScrolling: true,
       cursorBlinking: "smooth",
       automaticLayout: true,
+      suggestOnTriggerCharacters: false,
+      quickSuggestions: false,
+      wordBasedSuggestions: "off",
+      parameterHints: { enabled: false },
+      acceptSuggestionOnEnter: "off",
     });
     editorRef.current = editor;
     setReady(true);
