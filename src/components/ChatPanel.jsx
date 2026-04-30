@@ -194,23 +194,6 @@ export default function ChatPanel(props) {
                 />
               );
             })()}
-            {m.role === "assistant" && !m.pending && !m.error && (
-              <div className="wp-msg-footer">
-                <button
-                  className="wp-link-btn"
-                  onClick={() => onInsert && onInsert(m.content)}
-                  title="Insert at cursor"
-                >
-                  Insert at cursor
-                </button>
-                <button
-                  className="wp-link-btn"
-                  onClick={() => navigator.clipboard && navigator.clipboard.writeText(m.content)}
-                >
-                  Copy
-                </button>
-              </div>
-            )}
           </div>
         ))}
       </div>

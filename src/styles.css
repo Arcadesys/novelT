@@ -991,23 +991,3 @@ input, textarea { font: inherit; color: inherit; }
 .wp-chat-mode-btn.is-active { background: var(--wp-accent, #6c5ce7); color: #fff; }
 .wp-chat-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
-/* ── Generic button ───────────────────────────────────────────────────── */
-.wp-btn {
-  border: 1px solid var(--wp-border, #d0d0d0);
-  background: var(--wp-input-bg, #fff);
-  color: var(--wp-fg);
-  padding: 5px 12px;
-  border-radius: 6px;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: inherit;
-}
-.wp-btn:hover:not(:disabled) { background: var(--wp-hover-bg, rgba(0,0,0,0.05)); }
-.wp-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.wp-btn--primary {
-  background: var(--wp-accent, #6c5ce7);
-  border-color: var(--wp-accent, #6c5ce7);
-  color: #fff;
-}
-.wp-btn--primary:hover:not(:disabled) { filter: brightness(1.1); background: var(--wp-accent, #6c5ce7); }
