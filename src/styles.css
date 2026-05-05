@@ -1054,3 +1054,65 @@ input, textarea { font: inherit; color: inherit; }
 .wp-chat-mode-btn.is-active { background: var(--wp-accent, #6c5ce7); color: #fff; }
 .wp-chat-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* --- settings modal --- */
+.wp-modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center;
+}
+.wp-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 40px rgba(0,0,0,.2);
+  width: 420px; max-width: calc(100vw - 32px);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.wp-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.wp-modal-title { font-size: 15px; font-weight: 600; }
+.wp-modal-close {
+  appearance: none; border: 0; background: transparent;
+  color: var(--text-3); width: 24px; height: 24px;
+  border-radius: 6px; font-size: 13px; line-height: 1;
+  display: grid; place-items: center;
+}
+.wp-modal-close:hover { background: var(--surface-3); color: var(--text); }
+.wp-modal-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.wp-modal-footer {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.wp-settings-section { display: flex; flex-direction: column; gap: 14px; }
+.wp-settings-section-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.wp-settings-field { display: flex; flex-direction: column; gap: 6px; }
+.wp-settings-label { font-size: 13px; font-weight: 500; color: var(--text-2); }
+.wp-settings-value { font-size: 13px; color: var(--text); }
+.wp-settings-key-row { display: flex; gap: 8px; }
+.wp-settings-input {
+  flex: 1; height: 34px; padding: 0 10px;
+  border: 1px solid var(--border-strong); border-radius: 7px;
+  background: var(--surface-3); color: var(--text);
+  font-size: 13px; outline: none;
+  font-family: ui-monospace, monospace;
+}
+.wp-settings-input:focus { border-color: var(--accent); background: var(--surface); }
+.wp-settings-reveal {
+  appearance: none; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--surface-3); color: var(--text-2);
+  padding: 0 10px; font-size: 12px; white-space: nowrap;
+}
+.wp-settings-reveal:hover { background: var(--surface); color: var(--text); }
+.wp-settings-hint { font-size: 12px; color: var(--text-3); line-height: 1.5; }
+.wp-settings-link { color: var(--accent); text-decoration: none; }
+.wp-settings-link:hover { text-decoration: underline; }
+

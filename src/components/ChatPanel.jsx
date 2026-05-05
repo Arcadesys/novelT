@@ -6,6 +6,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ProposalStore } from './changes/proposalStore.js';
 import ProposalCard from './changes/ProposalCard.jsx';
+import { complete } from '../lib/claude.js';
 
 export default function ChatPanel(props) {
   const { getSelectedText, getDocText, onInsert, activeSheet, onProposeEdit } = props;
@@ -66,7 +67,7 @@ export default function ChatPanel(props) {
     }
 
     try {
-      const reply = await window.claude.complete({
+      const reply = await complete({
         messages: [{ role: "user", content: systemPrompt + "\n\n" + userBlock }],
       });
       const content = (reply || "").trim();

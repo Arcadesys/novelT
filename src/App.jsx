@@ -18,6 +18,7 @@ import Editor from './components/Editor.jsx';
 import DiffOverlay from './components/changes/DiffOverlay.jsx';
 import { ProposalStore } from './components/changes/proposalStore.js';
 import { TweaksPanel, TweakSection, TweakSlider, useTweaks } from './components/TweaksPanel.jsx';
+import SettingsModal from './components/SettingsModal.jsx';
 
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "textWidth": 760,
@@ -79,6 +80,7 @@ export default function App() {
   const [typewriter, setTypewriter] = useState(() => {
     try { return localStorage.getItem("wp::typewriter::v1") === "1"; } catch (e) { return false; }
   });
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [statusMsg, setStatusMsg] = useState("");
   const [syncState, setSyncState] = useState("idle");
   const [syncError, setSyncError] = useState(null);
@@ -554,6 +556,14 @@ export default function App() {
 
           <button
             className="wp-btn wp-btn--icon"
+            onClick={() => setSettingsOpen(true)}
+            title="Settings"
+            aria-label="Settings"
+          >
+            ⚙
+          </button>
+          <button
+            className="wp-btn wp-btn--icon"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             title={theme === "dark" ? "Switch to light" : "Switch to dark"}
             aria-label="Toggle theme"
@@ -709,6 +719,8 @@ export default function App() {
         }
         return null;
       })()}
+
+      {settingsOpen && <SettingsModal onClose={() => setSettingsOpen(false)} />}
 
       <TweaksPanel title="Settings">
         <TweakSection label="Editor" />
